@@ -1,16 +1,14 @@
 package com.devconnect.DevConnect.service.Impl;
 
+import com.devconnect.DevConnect.dto.developer.CreateDeveloperRequestDTO;
+import com.devconnect.DevConnect.dto.developer.DeveloperResponse;
 import com.devconnect.DevConnect.model.Developer;
 import com.devconnect.DevConnect.repository.DeveloperRepository;
 import com.devconnect.DevConnect.service.DeveloperService;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicLong;
 
 @Service
 public class DeveloperServiceImpl implements DeveloperService {
@@ -39,20 +37,24 @@ public class DeveloperServiceImpl implements DeveloperService {
     }
 
     @Override
-    public Developer createDeveloper(Developer newDeveloper) {
+    public DeveloperResponse createDeveloper(
+            CreateDeveloperRequestDTO createDeveloperRequestDTO
+    ) {
 
-        if(developerRepository.existsByEmailOrPhoneNumber(newDeveloper.getEmail(),
-                newDeveloper.getPhoneNumber())) {
+        if(developerRepository.existsByEmailOrPhoneNumber(createDeveloperRequestDTO.getEmail(),
+                createDeveloperRequestDTO.getPhoneNumber())) {
             return null;
         }
+        
+        Developer developer = new Developer();
+        developer.setName(createDeveloperRequestDTO.getName());
+        developer.setName(createDeveloperRequestDTO.getEmail());
+        developer.setName(createDeveloperRequestDTO.getBio());
+        developer.setName(createDeveloperRequestDTO.getGithubUrl());
+        developer.setName(createDeveloperRequestDTO.getLinkedInUrl());
+        developer.setName(createDeveloperRequestDTO.getPhoneNumber());
 
-        newDeveloper.addSkill("React");
-        newDeveloper.addSkill("Java");
-        newDeveloper.addSkill("JavaScript");
-        newDeveloper.addSkill("Python");
-        newDeveloper.addSkill("Numpy");
-
-        return developerRepository.save(newDeveloper);
+        developer savedDeveloper = developerRepository.save(developer);
     }
 
 }
